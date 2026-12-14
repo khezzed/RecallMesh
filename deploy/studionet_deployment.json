@@ -1,0 +1,48 @@
+{
+  "contract_name": "RecallMesh",
+  "network": "GenLayer StudioNet",
+  "rpc": "https://studio.genlayer.com/api",
+  "contract_address": "0xF36a213978E4BF217971eb685767624E5d169f2a",
+  "deployer": "0x3E22b7Ca39C8e9eF113BEA23b9CA99e0188E2B0C",
+  "deployed_at": "2026-12-14T16:20:09.030903+00:00",
+  "transactions": {
+    "deploy": "0xad43eb2cd605266f93aec1ff031197b4aeb5c9d4f4cffc5475f0303946e9d64f",
+    "create_policy": "0xdb183cf038cf1aab5ece76c78fe9ff05e175f87e86a27501829c3aff84e96e31",
+    "file_recall_claim": "0x218f9b12d325b85f68c73014e3919d27ab4bd59b1b24c7932504d77fe5b39e05",
+    "settle_recall_claim": "0x42e1eb233ecd9aacf58f114eaf4cad912c25bf3c0cdea99702a67b974bcaf5cb"
+  },
+  "final_state": {
+    "policy_1": {
+      "claims_paid": 0,
+      "coverage_limit": 100000,
+      "distributor": "0x3E22b7Ca39C8e9eF113BEA23b9CA99e0188E2B0C",
+      "lot_range": "LOT-2026-001..999",
+      "policy_id": 1,
+      "product_name": "AeroCell Lithium Pack 48V",
+      "regulator_code": "CPSC",
+      "remaining_coverage": 100000,
+      "sku_prefix": "AERO-48V",
+      "status": "ACTIVE",
+      "underwriter": "0x3E22b7Ca39C8e9eF113BEA23b9CA99e0188E2B0C"
+    },
+    "claim_1": {
+      "affected_lot_code": "LOT-2026-412",
+      "claim_id": 1,
+      "claimant": "0x3E22b7Ca39C8e9eF113BEA23b9CA99e0188E2B0C",
+      "mandatory_recall": false,
+      "payout_amount": 0,
+      "policy_id": 1,
+      "quote": "",
+      "recall_url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+      "severity_class": "NO_MATCHING_RECALL",
+      "slice_digest": "7fb6ed88527304c4bfb49d528ce850a7cf45534543baf840cd2911e54829f8ed",
+      "status": "REJECTED"
+    },
+    "protocol_stats": {
+      "claim_count": 1,
+      "policy_count": 1,
+      "total_paid_out": 0,
+      "total_underwritten": 100000
+    }
+  }
+}
