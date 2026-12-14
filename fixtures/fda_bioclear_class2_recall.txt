@@ -1,0 +1,12 @@
+U.S. FOOD AND DRUG ADMINISTRATION (FDA) — ENFORCEMENT REPORT (CLASS II RECALL)
+Event ID: 98411
+Release Date: December 13, 2026
+Regulator: FDA
+
+Product Name: BioClear Sterile Saline 500mL
+SKU Prefix: BIOC-500
+Affected Lots: LOT-2026-88B
+
+Classification: Class II Moderate Recall
+Recall Type: Voluntary Recall
+Reason for Recall: Subpotent buffering concentration detected in BioClear Sterile Saline 500mL (SKU BIOC-500, Lot LOT-2026-88B) that may cause temporary, medically reversible irritation. Firm initiated a voluntary Class II recall across regional medical distributors.

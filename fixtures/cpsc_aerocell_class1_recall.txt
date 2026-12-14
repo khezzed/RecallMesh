@@ -1,0 +1,12 @@
+U.S. CONSUMER PRODUCT SAFETY COMMISSION (CPSC) — MANDATORY CLASS I SAFETY RECALL NOTICE
+Recall Number: 26-412
+Release Date: December 12, 2026
+Regulator: CPSC
+
+Product Name: AeroCell Lithium Pack 48V
+SKU Prefix: AERO-48V
+Affected Lots: LOT-2026-410 through LOT-2026-415 (specifically including LOT-2026-412)
+
+Hazard Classification: Class I Critical Life-Safety & Thermal Runaway Fire Hazard
+Recall Type: Mandatory Recall
+Summary: The CPSC has ordered a mandatory Class I critical recall of AeroCell Lithium Pack 48V (SKU AERO-48V, Lot LOT-2026-412) due to internal cell separator defects posing an immediate risk of thermal runaway, explosion, and severe burn injuries. Distributors must halt all sales immediately.
