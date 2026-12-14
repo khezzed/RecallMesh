@@ -1,48 +1,239 @@
 {
   "contract_name": "RecallMesh",
   "network": "GenLayer StudioNet",
-  "rpc": "https://studio.genlayer.com/api",
-  "contract_address": "0xF36a213978E4BF217971eb685767624E5d169f2a",
-  "deployer": "0x3E22b7Ca39C8e9eF113BEA23b9CA99e0188E2B0C",
-  "deployed_at": "2026-12-14T16:20:09.030903+00:00",
-  "transactions": {
-    "deploy": "0xad43eb2cd605266f93aec1ff031197b4aeb5c9d4f4cffc5475f0303946e9d64f",
-    "create_policy": "0xdb183cf038cf1aab5ece76c78fe9ff05e175f87e86a27501829c3aff84e96e31",
-    "file_recall_claim": "0x218f9b12d325b85f68c73014e3919d27ab4bd59b1b24c7932504d77fe5b39e05",
-    "settle_recall_claim": "0x42e1eb233ecd9aacf58f114eaf4cad912c25bf3c0cdea99702a67b974bcaf5cb"
+  "rpc_url": "https://studio.genlayer.com/api",
+  "explorer_url": "https://explorer-studio.genlayer.com/address/0x79003d0226dCe370cAAceB2f972cdd209e7eA3c1",
+  "contract_address": "0x79003d0226dCe370cAAceB2f972cdd209e7eA3c1",
+  "fixture_commit": "f5f484ea6932db606d4de546c8275c071db2a4f6",
+  "actors": {
+    "underwriter": "0x461bee47Eb91E923A2DaAD89960a42F44D17E2a9",
+    "distributor": "0xC6911fd4d1cB52078F2f61e014989E9109F9e964"
   },
+  "deployed_at": "2026-12-14T17:23:31.185779+00:00",
+  "transactions": [
+    {
+      "label": "deploy RecallMesh",
+      "tx_hash": "0x98761980477aae9e938660d1eb3f82b72299c03465e20e11ce53d9c52b77641f",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+        "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+        "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+        "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+      }
+    },
+    {
+      "label": "create_policy #1 (CPSC AeroCell)",
+      "tx_hash": "0xce4dcd15e58a4353c1a1947ffb7a9c21fd4fda7573b33b22b5418f30960bcb2c",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+        "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+        "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+        "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+      }
+    },
+    {
+      "label": "create_policy #2 (FDA BioClear)",
+      "tx_hash": "0x82b56974e165f8fbc74cd6a0da9fd8acd7d32f8083df19cfd8ad15e248d30ad2",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+        "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+        "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+        "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+      }
+    },
+    {
+      "label": "file_recall_claim #1 (unrelated helmet notice)",
+      "tx_hash": "0x2310d2e8d8f60f034d13f46506dec1b87b200a34c9994ae3412cf4ba1d8da3ef",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+        "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+        "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+      }
+    },
+    {
+      "label": "settle_recall_claim #1 (live LLM -> NO_MATCHING_RECALL)",
+      "tx_hash": "0x876bd2030c356f90612e5f1b4acb22e2ead331ba9ff0f224c16491f0fffedd76",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+        "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+        "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+        "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+        "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+      }
+    },
+    {
+      "label": "file_recall_claim #2 (CPSC Class I mandatory recall)",
+      "tx_hash": "0xbeb429dc208d8537a6bf04cd5048fb3793f1d3a4bcbaebed3b5010bc8c1aa7f7",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+        "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+        "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+        "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+      }
+    },
+    {
+      "label": "settle_recall_claim #2 (live LLM -> CLASS_I_CRITICAL)",
+      "tx_hash": "0x79bf4b177934b7e52c22202fd0748da0ecb7a6d167209d8708dcd85f85cb4df5",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x23A15A452F19D1B616276fedC5B8B51d69082959": "disagree",
+        "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+        "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+        "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+      }
+    },
+    {
+      "label": "file_recall_claim #3 (FDA Class II voluntary recall)",
+      "tx_hash": "0x8b51bc362080f375ee568aa278735743df66cea9ee572ea1087ae73fc8b68c2d",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+        "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+        "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+        "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+      }
+    },
+    {
+      "label": "settle_recall_claim #3 (live LLM -> CLASS_II_MODERATE)",
+      "tx_hash": "0xc682050ef317b77eeaadb2d2a72f8c896360b5229e46e41dca44000b6d9598f5",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+        "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+        "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+        "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+      }
+    },
+    {
+      "label": "claim_payout (distributor 150,000 wei emit_transfer)",
+      "tx_hash": "0xafb2267a07749c8208640a23ab18164b883ebe81f970621add6a8b8a9bb799a2",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+        "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+        "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+        "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+        "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+      }
+    }
+  ],
   "final_state": {
     "policy_1": {
-      "claims_paid": 0,
-      "coverage_limit": 100000,
-      "distributor": "0x3E22b7Ca39C8e9eF113BEA23b9CA99e0188E2B0C",
+      "allowed_hosts": [
+        "cpsc.gov",
+        "fda.gov",
+        "raw.githubusercontent.com"
+      ],
+      "claims_paid": 1,
+      "coverage_limit_wei": 100000,
+      "distributor": "0xC6911fd4d1cB52078F2f61e014989E9109F9e964",
+      "expiry_ts": 1799860528,
       "lot_range": "LOT-2026-001..999",
+      "pending_claims": 0,
       "policy_id": 1,
       "product_name": "AeroCell Lithium Pack 48V",
       "regulator_code": "CPSC",
-      "remaining_coverage": 100000,
+      "remaining_coverage_wei": 0,
       "sku_prefix": "AERO-48V",
-      "status": "ACTIVE",
-      "underwriter": "0x3E22b7Ca39C8e9eF113BEA23b9CA99e0188E2B0C"
+      "status": "EXHAUSTED",
+      "underwriter": "0x461bee47Eb91E923A2DaAD89960a42F44D17E2a9"
+    },
+    "policy_2": {
+      "allowed_hosts": [
+        "cpsc.gov",
+        "fda.gov",
+        "raw.githubusercontent.com"
+      ],
+      "claims_paid": 1,
+      "coverage_limit_wei": 100000,
+      "distributor": "0xC6911fd4d1cB52078F2f61e014989E9109F9e964",
+      "expiry_ts": 1799860574,
+      "lot_range": "LOT-2026-01A..99Z",
+      "pending_claims": 0,
+      "policy_id": 2,
+      "product_name": "BioClear Sterile Saline 500mL",
+      "regulator_code": "FDA",
+      "remaining_coverage_wei": 50000,
+      "sku_prefix": "BIOC-500",
+      "status": "TRIGGERED",
+      "underwriter": "0x461bee47Eb91E923A2DaAD89960a42F44D17E2a9"
     },
     "claim_1": {
       "affected_lot_code": "LOT-2026-412",
       "claim_id": 1,
-      "claimant": "0x3E22b7Ca39C8e9eF113BEA23b9CA99e0188E2B0C",
+      "claimant": "0xC6911fd4d1cB52078F2f61e014989E9109F9e964",
       "mandatory_recall": false,
-      "payout_amount": 0,
+      "payout_wei": 0,
       "policy_id": 1,
       "quote": "",
-      "recall_url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+      "recall_url": "https://raw.githubusercontent.com/khezzed/RecallMesh/f5f484ea6932db606d4de546c8275c071db2a4f6/fixtures/cpsc_unrelated_notice.txt",
       "severity_class": "NO_MATCHING_RECALL",
-      "slice_digest": "7fb6ed88527304c4bfb49d528ce850a7cf45534543baf840cd2911e54829f8ed",
+      "slice_digest": "8d9824234cfe3906ffdd8bbf2e3338b87207772a84114767b937250d093e878e",
       "status": "REJECTED"
     },
-    "protocol_stats": {
-      "claim_count": 1,
-      "policy_count": 1,
-      "total_paid_out": 0,
-      "total_underwritten": 100000
+    "claim_2": {
+      "affected_lot_code": "LOT-2026-412",
+      "claim_id": 2,
+      "claimant": "0xC6911fd4d1cB52078F2f61e014989E9109F9e964",
+      "mandatory_recall": true,
+      "payout_wei": 100000,
+      "policy_id": 1,
+      "quote": "Hazard Classification: Class I Critical Life-Safety & Thermal Runaway Fire Hazard",
+      "recall_url": "https://raw.githubusercontent.com/khezzed/RecallMesh/f5f484ea6932db606d4de546c8275c071db2a4f6/fixtures/cpsc_aerocell_class1_recall.txt",
+      "severity_class": "CLASS_I_CRITICAL",
+      "slice_digest": "98c320c29a68dcd6ef73625b631a579b5e38b6f6b06f7c074d56707177ea9ff4",
+      "status": "APPROVED"
+    },
+    "claim_3": {
+      "affected_lot_code": "LOT-2026-88B",
+      "claim_id": 3,
+      "claimant": "0xC6911fd4d1cB52078F2f61e014989E9109F9e964",
+      "mandatory_recall": false,
+      "payout_wei": 50000,
+      "policy_id": 2,
+      "quote": "Classification: Class II Moderate Recall",
+      "recall_url": "https://raw.githubusercontent.com/khezzed/RecallMesh/f5f484ea6932db606d4de546c8275c071db2a4f6/fixtures/fda_bioclear_class2_recall.txt",
+      "severity_class": "CLASS_II_MODERATE",
+      "slice_digest": "85d46e16426371c01ccef43131fc422239ef51afbe9091f1e53606e519136ff5",
+      "status": "APPROVED"
+    },
+    "accounting": {
+      "claim_count": 3,
+      "claimable_pool_wei": 0,
+      "conservation_ok": true,
+      "locked_wei": 50000,
+      "net_liabilities_wei": 50000,
+      "policy_count": 2,
+      "total_deposited_wei": 200000,
+      "total_paid_out_wei": 150000,
+      "withdrawn_wei": 150000,
+      "live_eth_getBalance_wei": 50000,
+      "balance_matches_liabilities": true
     }
   }
 }

@@ -1,42 +1,61 @@
-# RecallMesh — Parametric Product Recall & Supply-Chain Safety Settlement
+# RecallMesh — Parametric Product Recall Insurance & Safety Settlement Escrow
 
-**RecallMesh** is a GenLayer Intelligent Contract that automates parametric recall insurance and distributor recall-reimbursement pools by verifying official regulatory recall bulletins (FDA, CPSC, NHTSA, EU Safety Gate) directly on-chain via GenLayer's native web access and multi-validator LLM consensus.
+**RecallMesh** is a GenLayer Intelligent Contract (`# v0.4.0`) for parametric product recall underwriting and distributor reimbursement. Underwriters lock real native GEN coverage (`@gl.public.write.payable`) bound to an insured distributor, SKU prefix, lot range, regulator (`FDA`, `CPSC`, `NHTSA`, `EU_SAFETY_GATE`), allowed regulator hostnames, and expiry timestamp. Claims are verified on-chain via live web fetch and multi-validator LLM consensus, with strict anti-TOCTOU lot locking and pull-pattern native GEN withdrawals (`claim_payout()`).
 
-## Live GenLayer StudioNet Deployment
+## Live GenLayer StudioNet Proof
 
 - **Network:** GenLayer StudioNet (`https://studio.genlayer.com/api`)
-- **Contract Address:** [`0xF36a213978E4BF217971eb685767624E5d169f2a`](https://explorer-studio.genlayer.com/address/0xF36a213978E4BF217971eb685767624E5d169f2a)
-- **Deployer:** `0x3E22b7Ca39C8e9eF113BEA23b9CA99e0188E2B0C`
-- **Verified Transactions:**
-  - Deploy: `0xad43eb2cd605266f93aec1ff031197b4aeb5c9d4f4cffc5475f0303946e9d64f`
-  - `create_policy`: `0xdb183cf038cf1aab5ece76c78fe9ff05e175f87e86a27501829c3aff84e96e31`
-  - `file_recall_claim`: `0x218f9b12d325b85f68c73014e3919d27ab4bd59b1b24c7932504d77fe5b39e05`
-  - `settle_recall_claim` (live web + LLM consensus): `0x42e1eb233ecd9aacf58f114eaf4cad912c25bf3c0cdea99702a67b974bcaf5cb`
+- **Contract Address:** [`0x79003d0226dCe370cAAceB2f972cdd209e7eA3c1`](https://explorer-studio.genlayer.com/address/0x79003d0226dCe370cAAceB2f972cdd209e7eA3c1)
+- **Live Escrow Conservation Proof:**
+  - `total_deposited_wei`: `200,000` (2 underwritten policies × `100,000 wei`)
+  - `locked_wei`: `50,000` | `claimable_pool_wei`: `0` | `withdrawn_wei`: `150,000`
+  - `live_eth_getBalance_wei`: **`50,000`** == `net_liabilities_wei` (`50,000`) — `conservation_ok: true`, `balance_matches_liabilities: true`
+- **Verified Live StudioNet Scenarios (10/10 FINALIZED, SUCCESS):**
+  1. **Claim #1 (Negative — Unrelated CPSC Helmet Notice on Policy #1):**
+     - `settle_recall_claim(1)` (`0x876bd2030c356f90612e5f1b4acb22e2ead331ba9ff0f224c16491f0fffedd76`) → `NO_MATCHING_RECALL` (`REJECTED`, `0 wei`), cleanly releasing the lot lock.
+  2. **Claim #2 (Positive — CPSC Class I Mandatory Recall on AeroCell `LOT-2026-412`):**
+     - `settle_recall_claim(2)` (`0x79bf4b177934b7e52c22202fd0748da0ecb7a6d167209d8708dcd85f85cb4df5`) → `CLASS_I_CRITICAL` (`mandatory_recall: true`, `100,000 wei` payout, Policy #1 → `EXHAUSTED`).
+  3. **Claim #3 (Positive — FDA Class II Voluntary Recall on BioClear `LOT-2026-88B`):**
+     - `settle_recall_claim(3)` (`0xc682050ef317b77eeaadb2d2a72f8c896360b5229e46e41dca44000b6d9598f5`) → `CLASS_II_MODERATE` (`mandatory_recall: false`, `50,000 wei` payout, Policy #2 → `TRIGGERED`, `50,000 wei` remaining).
+  4. **Native GEN Pull Withdrawal:**
+     - `claim_payout()` (`0xafb2267a07749c8208640a23ab18164b883ebe81f970621add6a8b8a9bb799a2`) → `150,000 wei` withdrawn by distributor via `emit_transfer`.
 
-Full deployment proof is stored in [`deploy/studionet_deployment.json`](deploy/studionet_deployment.json).
+Full transaction hashes, verbatim quotes, and validator votes are recorded in [`deploy/studionet_deployment.json`](deploy/studionet_deployment.json).
 
-## Parametric Payout Schedule
+## Parametric Payout Tiers & Security Hardening
 
-| Verified Regulatory Class | Payout (% of Policy Limit) | Description |
+| Verified Regulatory Class | Payout (% of Policy Limit) | Consensus Fields Verified |
 | --- | --- | --- |
-| `CLASS_I_CRITICAL` | **100%** | Reasonable probability of serious adverse health consequences or death |
-| `CLASS_II_MODERATE` | **50%** | Temporary or medically reversible health hazard / mandatory hardware recall |
-| `CLASS_III_ADVISORY` | **15%** | Labeling, packaging, or voluntary advisory recall |
-| `NO_MATCHING_RECALL` | **0%** | Bulletin does not match SKU prefix, regulator, or affected lot code |
+| `CLASS_I_CRITICAL` | **100%** | `severity_class`, `mandatory`, verbatim quote (`>= 15` chars) |
+| `CLASS_II_MODERATE` | **50%** | `severity_class`, `mandatory`, verbatim quote (`>= 15` chars) |
+| `CLASS_III_ADVISORY` | **15%** | `severity_class`, `mandatory`, verbatim quote (`>= 15` chars) |
+| `NO_MATCHING_RECALL` | **0%** | Rejects claim and releases lot lock |
 
-### Security & Anti-Fraud Protections
-- **Anti-Duplicate Lot Settlement:** Each `(policy_id, affected_lot_code)` is SHA-256-hashed into an on-chain settled registry to prevent double-claiming the same recalled lot.
-- **Prompt-Injection Isolation:** Fetched web content is sliced around SKU/lot keywords, hashed with SHA-256, and wrapped in `<UNTRUSTED_RECALL_NOTICE>` tags with strict verbatim-quote grounding checked by validator consensus.
+- **Distributor-Only Claim Access Control:** Only `policy.distributor` may call `file_recall_claim()`.
+- **Anti-TOCTOU Lot Locking:** `lot_status[sha256(policy_id, lot)]` locks immediately to `"PENDING"` at filing and `"SETTLED"` on approval, preventing concurrent duplicate claims for the same lot from draining a policy.
+- **Regulator Host Allowlist:** Policy binds `allowed_hosts_json` from approved regulator/immutable domains (`fda.gov`, `cpsc.gov`, `nhtsa.gov`, `ec.europa.eu`, `raw.githubusercontent.com`), blocking spoofed URLs.
+- **Policy Expiry & Refunds:** `expire_policy(policy_id)` returns unused locked coverage to the underwriter after `expiry_ts` once no claims are pending.
 
-## Local Testing & Verification
+### Public Methods (6 write, 4 view)
+- `create_policy(distributor_hex, product_name, sku_prefix, lot_range, regulator_code, allowed_hosts_json, duration_seconds)` *(payable)*
+- `top_up_policy(policy_id)` *(payable)*
+- `file_recall_claim(policy_id, affected_lot_code, recall_url)`
+- `settle_recall_claim(claim_id)`
+- `expire_policy(policy_id)`
+- `claim_payout()`
+- Views: `get_policy(policy_id)`, `get_claim(claim_id)`, `get_claimable(account_hex)`, `get_accounting()`
+
+## Local Setup & Testing
 
 ```bash
-# Validate contract for GenVM v0.4.0
-genvm-lint check contracts/recall_mesh.py
+pip install -r requirements.txt
 
-# Run deterministic unit test suite (5/5 passing)
+# Run full contract-level test suite (3/3 passing: Class I/II payouts, TOCTOU lock, access control, expiry)
 pytest tests/ -q
 
-# Deploy & run live end-to-end demo on GenLayer StudioNet
+# Validate GenVM v0.4.0 contract load & method table
+genvm-lint check contracts/recall_mesh.py
+
+# Re-run live StudioNet multi-scenario proof
 python scripts/deploy_and_demo_studionet.py
 ```
